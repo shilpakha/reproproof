@@ -2,7 +2,7 @@
 
 **Turn a reported browser bug into a shorter Playwright test that demonstrates the failure and verifies the fix.**
 
-Status • Day 1 planning and desk research. The application is not implemented yet.
+Status • Days 1–2 cover desk research, naming and validation planning. The application is not implemented yet.
 
 ## Problem definition
 
@@ -20,7 +20,8 @@ In a seeded store, put a ₹1,000 item in the cart, browse reviews, apply a 10% 
 - [Research methods and sources](docs/research.md)
 - [Architecture and data boundaries](docs/architecture.md)
 - [25-day plan](docs/plan.md)
-- [Codex evidence](evidence/day-01.md)
+- [Day 1 • Problem and research](evidence/day-01.md)
+- [Day 2 • Project identity and interview worksheet](evidence/day-02.md)
 - [Contributor instructions](AGENTS.md)
 
 ## Daily GitHub updates
