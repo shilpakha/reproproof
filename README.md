@@ -22,3 +22,7 @@ In a seeded store, put a ₹1,000 item in the cart, browse reviews, apply a 10% 
 - [25-day plan](docs/plan.md)
 - [Codex evidence](evidence/day-01.md)
 - [Contributor instructions](AGENTS.md)
+
+## Daily GitHub updates
+
+The Daily repository activity workflow runs at 00:17 UTC each day or manually on the default branch. It groups non-merge commits by UTC date in evidence/activity, checks the past 25 days for late pushes and skips its own summaries and unchanged days. It requires Actions write access to the default branch. Disable the schedule after submission. Push work daily and supplement commit summaries with the actual Codex decisions in evidence/day-NN.md.
