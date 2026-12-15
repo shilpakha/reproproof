@@ -1,0 +1,8 @@
+.env*
+!.env.example
+recordings/
+artifacts/
+node_modules/
+.next/
+.venv/
+__pycache__/
