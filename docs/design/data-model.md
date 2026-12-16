@@ -7,10 +7,21 @@ erDiagram
     USERS {
       uuid id PK
     }
+    USERS o|--o{ SECURITY_EVENTS : generates
+    SECURITY_EVENTS {
+      uuid id PK
+      uuid user_id FK
+      uuid request_id
+      text event_type
+      text severity
+      text resource_type
+      text reason_code
+    }
     USERS ||--o{ CASES : owns
     USERS ||--o{ RUNNERS : pairs
     CASES ||--|{ REVISIONS : contains
     REVISIONS o|--o{ REVISIONS : precedes
+    REVISIONS o|--o{ REVISIONS : merges
     REVISIONS ||--|{ STEPS : orders
     REVISIONS ||--|| ASSERTIONS : checks
     REVISIONS ||--o{ JOBS : requests
@@ -40,6 +51,9 @@ erDiagram
       uuid case_id FK
       int version
       uuid parent_id FK "optional"
+      uuid merged_from_id FK
+      text revision_type
+      text change_summary
       text fixture_id
       text capture_browser_version
       text seed
@@ -53,7 +67,7 @@ erDiagram
       text error_category
       text action
       jsonb locator
-      jsonb safe_value
+      text safe_value
     }
     ASSERTIONS {
       uuid revision_id PK, FK
@@ -91,7 +105,7 @@ erDiagram
       uuid job_id FK
       int lease_generation
       int candidate_number
-      jsonb retained_positions
+      smallint_array retained_positions
       text purpose
       text git_sha
       text browser_version
