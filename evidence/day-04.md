@@ -14,3 +14,7 @@ These are UI checks with synthetic data. No real bug was replayed. Authenticatio
 ## Day 5
 
 Create migrations and ownership tests for two synthetic users. Check that editing the assertion invalidates prior verdicts and that the same request cannot create two jobs.
+
+## ERD cross-check
+
+Codex reviewed the diagram against the API, acceptance tests and privacy decision. Added explicit revision ancestry, baseline provenance, pairing state, deduplication inputs and cleanup receipts. Corrected composite keys and documented the transaction checks needed for required children and owner isolation. The revised Mermaid source rendered locally with Mermaid 11.12.0 in Chromium. Both endpoints of all 14 relationships resolved across 11 entities including auth.users. No live schema was changed. Day 5 still needs PostgreSQL constraint, deletion, concurrent claim and two-owner policy tests.
