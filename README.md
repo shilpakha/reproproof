@@ -16,6 +16,7 @@ In a seeded store, put a ₹1,000 item in the cart, browse reviews, apply a 10% 
 
 ## Project guide
 - [Database migrations and integration tests](db/README.md)
+- [Day 5 database evidence](evidence/day-05.md)
 - [Day 4 interactive prototype and screens](docs/design/README.md)
 - [Day 4 design evidence](evidence/day-04.md)
 
