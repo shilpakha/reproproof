@@ -242,6 +242,17 @@ async def session(credentials=bearer):
 authenticated = Depends(session)
 
 
+@app.get("/")
+def root():
+    return {
+        "name": app.title,
+        "version": app.version,
+        "status": "running",
+        "docs": app.docs_url,
+        "health": "/health",
+    }
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}

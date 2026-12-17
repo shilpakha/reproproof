@@ -33,6 +33,12 @@ class Cases(unittest.IsolatedAsyncioTestCase):
         for path in ["/health", "/docs", "/openapi.json"]:
             self.assertEqual((await self.client.get(path)).status_code, 200)
         self.client.headers.clear()
+        response = await self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {
+            "name": "ReproProof API", "version": main.app.version,
+            "status": "running", "docs": "/docs", "health": "/health",
+        })
         self.assertEqual((await self.client.get("/v1/cases")).status_code, 401)
 
     async def test_create(self):

@@ -9,3 +9,7 @@ Goal • Implement the FastAPI case workflow, identity checks, input limits, con
 Review found that the first price pattern rejected the documented ₹1,000 example. Both validators now support grouped amounts. Database checks consume the example directly. Only the checkout fixture is allowed. No test has yet used a real signed-in account for case creation. Storage purge, runner operations and frontend case syncing remain open.
 
 Render confirmed a live free Python service in Singapore. Health, Swagger and OpenAPI returned 200. Missing and invalid tokens returned 401. Preflight from the production Vercel origin returned 200 with the expected allow-origin header.
+
+### API root follow-up · Build and test
+
+A user reported a 404 at the Vercel API root. The schema and health routes worked, so we added a public service summary using FastAPI's title and version. Reviewed the response fields and extended the anonymous access test while retaining the protected cases check. All seven local API tests passed. Model and effort unknown. Commit subject `Serve ReproProof service information at the API root`. Next, check the live root after deployment.
