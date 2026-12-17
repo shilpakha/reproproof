@@ -24,7 +24,7 @@ test("signed out workspace and registration validation", async ({ page }) => {
   await page.goto("/dashboard");
   await expect(page).toHaveURL(/login$/);
   await page.getByText("Create an account").click();
-  await page.getByLabel("Password").fill("short");
+  await page.getByLabel("Password").pressSequentially("short");
   expect(
     await page
       .getByLabel("Password")
@@ -40,4 +40,18 @@ test("sign in error without real credentials", async ({ page }) => {
   await page.getByLabel("Password").fill("fixture-only");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("status")).toContainText("Sign-in failed");
+});
+
+test("registration confirms without creating an account", async ({ page }) => {
+  await page.route("**/auth/v1/signup**", (route) =>
+    route.fulfill({
+      status: 200,
+      json: { id: "fixture", email: "tester@example.invalid" },
+    }),
+  );
+  await page.goto("/register");
+  await page.getByLabel("Email").fill("tester@example.invalid");
+  await page.getByLabel("Password").fill("demo-fixture-only");
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page.getByRole("status")).toContainText("Check your email");
 });
