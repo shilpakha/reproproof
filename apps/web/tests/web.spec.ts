@@ -24,7 +24,10 @@ test("signed out workspace and registration validation", async ({ page }) => {
   await page.goto("/dashboard");
   await expect(page).toHaveURL(/login$/);
   await page.getByText("Create an account").click();
+  await expect(page).toHaveURL(/register$/);
+  await expect(page.getByLabel("Password")).toHaveAttribute("minlength","8");
   await page.getByLabel("Password").pressSequentially("short");
+  await expect(page.getByLabel("Password")).toHaveValue("short");
   expect(
     await page
       .getByLabel("Password")
