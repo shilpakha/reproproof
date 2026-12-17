@@ -191,6 +191,8 @@ async def upstream(path, headers, body=None):
                 json=body,
             )
         if r.status_code >= 400:
+            if path == "/auth/v1/user" and r.status_code in (401, 403):
+                raise HTTPException(401)
             raise HTTPException(
                 r.status_code
                 if r.status_code in (401, 403, 404, 409, 412, 413, 422, 429)
