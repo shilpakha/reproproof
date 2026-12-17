@@ -4,11 +4,11 @@ import os
 import re
 from collections import defaultdict, deque
 from time import monotonic
-from uuid import UUID, uuid4
 from typing import Literal
+from uuid import UUID, uuid4
 
 import httpx
-from fastapi import FastAPI, Depends, Header, HTTPException, Query, Request, Response
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -88,7 +88,7 @@ async def limit_body(req: Request, call_next):
             # Starlette's cached request middleware forwards the cached body.
             req._body = bytes(data)
         result = await call_next(req)
-    except Exception:
+    except Exception:  # noqa: BLE001 - redact unexpected failures at the HTTP boundary
         return problem(req, 500)
     result.headers["X-Request-ID"] = req.state.rid
     result.headers["Cache-Control"] = "no-store"
@@ -204,7 +204,10 @@ async def upstream(path, headers, body=None):
 rates = defaultdict(deque)
 
 
-async def session(credentials=Depends(HTTPBearer(auto_error=False))):
+bearer = Depends(HTTPBearer(auto_error=False))
+
+
+async def session(credentials=bearer):
     if not credentials or len(credentials.credentials) > 8192:
         raise HTTPException(401)
     if not key or not backend.startswith("https://"):
@@ -228,10 +231,13 @@ async def session(credentials=Depends(HTTPBearer(auto_error=False))):
         return await upstream(
             "/rest/v1/rpc/reproproof_cases",
             headers,
-            dict(op=op, key_id=str(case) if case else None, payload=payload),
+            {"op": op, "key_id": str(case) if case else None, "payload": payload},
         )
 
     return rpc
+
+
+authenticated = Depends(session)
 
 
 @app.get("/health")
@@ -240,7 +246,7 @@ def health():
 
 
 @app.post("/v1/recordings/validate")
-async def validate(draft: Draft, rpc=Depends(session)):
+async def validate(draft: Draft, rpc=authenticated):
     return {"valid": True, "actions": len(draft.steps)}
 
 
@@ -248,7 +254,7 @@ async def validate(draft: Draft, rpc=Depends(session)):
 async def cases(
     cursor: UUID | None = None,
     limit: int = Query(20, ge=1, le=50),
-    rpc=Depends(session),
+    rpc=authenticated,
 ):
     rows = await rpc("list", cursor=str(cursor) if cursor else None, limit=limit)
     return {
@@ -263,7 +269,7 @@ def tagged(data, response):
 
 
 @app.post("/v1/cases", status_code=201)
-async def create(draft: Draft, response: Response, rpc=Depends(session)):
+async def create(draft: Draft, response: Response, rpc=authenticated):
     return tagged(await rpc("create", **draft.model_dump(exclude_none=True)), response)
 
 
@@ -272,13 +278,13 @@ async def read(
     case_id: UUID,
     response: Response,
     version: int | None = Query(None, ge=1, le=2147483647),
-    rpc=Depends(session),
+    rpc=authenticated,
 ):
     return tagged(await rpc("read", case_id, version=version), response)
 
 
 @app.get("/v1/cases/{case_id}/revisions")
-async def history(case_id: UUID, rpc=Depends(session)):
+async def history(case_id: UUID, rpc=authenticated):
     return await rpc("history", case_id)
 
 
@@ -288,7 +294,7 @@ async def edit(
     draft: Draft,
     response: Response,
     if_match: str | None = Header(None),
-    rpc=Depends(session),
+    rpc=authenticated,
 ):
     if if_match is None:
         raise HTTPException(428)
@@ -309,10 +315,10 @@ async def edit(
 
 
 @app.delete("/v1/cases/{case_id}", status_code=202)
-async def delete(case_id: UUID, rpc=Depends(session)):
+async def delete(case_id: UUID, rpc=authenticated):
     return await rpc("delete", case_id)
 
 
 @app.get("/v1/cleanups/{receipt}")
-async def cleanup(receipt: UUID, rpc=Depends(session)):
+async def cleanup(receipt: UUID, rpc=authenticated):
     return await rpc("cleanup", receipt)

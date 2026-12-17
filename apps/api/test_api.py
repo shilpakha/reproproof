@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
+
 import httpx
 import main
 
@@ -74,3 +75,25 @@ class Cases(unittest.IsolatedAsyncioTestCase):
         for n in range(61):
             r = await self.client.post("/v1/recordings/validate", json=draft)
             self.assertEqual(r.status_code, 200 if n < 60 else 429)
+
+    async def test_origin_policy(self):
+        for origin, expected in [
+            (main.origin, 200),
+            ("https://untrusted.invalid", 400),
+        ]:
+            result = await self.client.options(
+                "/v1/cases",
+                headers={
+                    "Origin": origin,
+                    "Access-Control-Request-Method": "PATCH",
+                    "Access-Control-Request-Headers": "authorization,if-match",
+                },
+            )
+            self.assertEqual(result.status_code, expected)
+
+    async def test_invalid_session(self):
+        self.api.side_effect = main.HTTPException(401)
+        result = await self.client.get("/v1/cases")
+        self.assertEqual(result.status_code, 401)
+        self.assertEqual(self.api.await_count, 1)
+        self.assertEqual(self.api.call_args.args[0], "/auth/v1/user")
