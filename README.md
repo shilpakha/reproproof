@@ -4,7 +4,7 @@
 
 [Live site](https://reproproof.vercel.app) · [Interactive demo](https://reproproof.vercel.app/demo) · [Run locally](docs/web.md)
 
-Day 6 • The public checkout example uses synthetic data. Private case syncing and live browser recording are still in development.
+Day 7 • The checkout example uses synthetic data. The case API is implemented. Dashboard syncing and live browser recording are still in development.
 
 ## Problem definition
 
@@ -17,6 +17,7 @@ For solo developers and small web teams, the question is whether a reporter can 
 In a seeded store, put a ₹1,000 item in the cart, browse reviews, apply a 10% coupon and open checkout. The reporter selects the total and enters ₹900. The app shows ₹1,000. ReproProof tries omitting the review visit, resets the store and reruns the shorter flow. Keep the change only if checkout still shows ₹1,000 at the same assertion. After the fix, run the unchanged test against the same seed and expect ₹900. A missing checkout button is an invalid run.
 
 ## Project guide
+- [Case API setup](docs/backend.md) and [Day 7 evidence](evidence/day-07.md)
 - [Day 6 web evidence](evidence/day-06.md)
 - [Database migrations and integration tests](db/README.md)
 - [Day 5 database evidence](evidence/day-05.md)
