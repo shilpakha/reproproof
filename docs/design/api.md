@@ -1,9 +1,13 @@
-# FastAPI contract · proposed v1
+# FastAPI contract · v1 implementation status
+
+Day 7 implements validation, cases, revision history and cleanup status. The run, reduction, comparison, export and runner routes below remain planned. Read older actions with the version parameter. Titles belong to the case and always show its latest title. An edit without If-Match returns 428. A stale version returns 412. Fetch the latest version, review changes and resubmit with its quoted ETag.
 
 All paths below start with /v1. Authenticate users with Supabase bearer tokens. Derive ownership on the server. Runner routes require a paired, scoped credential. Serve the public demo from static synthetic data. Accept only registered fixture IDs and typed actions. Reject submitted scripts and arbitrary target URLs.
 
 | Method and path | Input | Success |
 |---|---|---|
+| POST /recordings/validate | Reviewed draft | 200 validation result without saving |
+| GET /cases/{id}/revisions | Owner token | 200 revision history |
 | GET /cases | cursor, limit 1–50 | 200 items and next cursor |
 | POST /cases | Reviewed draft below | 201 caseId, revisionId, version |
 | GET /cases/{id} | Optional version | 200 case and ordered revision |

@@ -28,7 +28,7 @@ grant usage on schema auth to authenticated;
 """)
 for _ in range(2):
     subprocess.run(["alembic","upgrade","head"],check=True,env=dict(os.environ,DATABASE_URL=url))
-assert q("select version_num from public.reproproof_version").fetchone()==("rp002",)
+assert q("select version_num from public.reproproof_version").fetchone()==("rp003",)
 assert q("select public,file_size_limit from storage.buckets").fetchall()==[(False,5242880)]
 print(q("show server_version").fetchone())
 q("set search_path=rp,pg_catalog")
@@ -123,6 +123,47 @@ q("select begin_cleanup(%s,%s)",(c,a))
 q("delete from cases")
 assert q("select case_id from cleanups").fetchone()==(None,)
 assert q("select count(*) from attempts").fetchone()==(0,)
+# Exercise the public RPC with a synthetic authenticated identity.
+from psycopg.types.json import Jsonb
+from pathlib import Path
+import json
+draft=json.loads(Path("docs/design/api.md").read_text().split("```json")[1].split("```")[0])
+rpc="select public.reproproof_cases(%s,%s,%s)"
+q("set role anon")
+reject(rpc,errors.InsufficientPrivilege,("list",None,Jsonb({})))
+q("reset role")
+q("set role authenticated")
+def switch(actor):
+    q("select set_config('request.jwt.claim.sub',%s,false)",(str(actor),))
+def call(op,case=None,**data):
+    return q(rpc,(op,case,Jsonb(data))).fetchone()[0]
+switch(a)
+record=call("create",**draft)
+cid=record["caseId"]
+assert call("read",cid)["steps"]==draft["steps"]
+assert call("edit",cid,version=1,**draft)["version"]==2
+assert len(call("history",cid))==2
+assert call("read",cid,version=1)["version"]==1
+def denied(code,op,**args):
+    try:
+        call(op,cid,**args)
+    except psycopg.Error as exc:
+        assert exc.sqlstate==code,exc
+        return
+    raise AssertionError(op)
+denied('PT412','edit',version=1,**draft)
+denied('PT422','edit',version=2,**dict(draft,steps=[{"action":"unknown"}]))
+switch(b)
+assert call("list",limit=20)==[]
+for op in ("read","history","edit","delete"):
+    denied("PT404",op)
+switch(a)
+assert len(call("list",limit=20))==1
+receipt=call("delete",cid)["cleanupId"]
+assert call("cleanup",receipt)["status"]=="pending"
+assert call("list",limit=20)==[]
+q("reset role")
+print("PASS authenticated case RPC, versions, ownership and deletion")
 db.close()
 with psycopg.connect(os.environ["TEST_DATABASE_URL"],autocommit=True) as root:
     root.execute(sql.SQL("drop database {}").format(sql.Identifier(name)))
