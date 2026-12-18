@@ -4,7 +4,7 @@
 
 [Live site](https://reproproof.vercel.app) · [Interactive demo](https://reproproof.vercel.app/demo) · [Run locally](docs/web.md)
 
-Day 7 • The checkout example uses synthetic data. The case API is implemented. Dashboard syncing and live browser recording are still in development.
+Day 8 • [Try the resettable store](https://reproproof.vercel.app/store) or [manage checkout cases](https://reproproof.vercel.app/dashboard). Live email and two-account verification remain pending. Browser recording is planned for Day 9.
 
 ## Problem definition
 
@@ -18,6 +18,7 @@ In a seeded store, put a ₹1,000 item in the cart, browse reviews, apply a 10% 
 
 ## Project guide
 - [Challenge board, roadmap, bugs and Codex evidence](docs/tracker.md)
+- [Day 8 integration and verification](evidence/day-08.md)
 - [Case API setup](docs/backend.md) and [Day 7 evidence](evidence/day-07.md)
 - [Day 6 web evidence](evidence/day-06.md)
 - [Database migrations and integration tests](db/README.md)

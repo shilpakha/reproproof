@@ -8,9 +8,9 @@ This repository snapshot tracks deliverables by challenge day. It does not sync 
 
 | Done | Next | To verify | Backlog |
 |---|---|---|---|
-| D01–03 research prep and PRD | D08 connect case dashboard | Real email confirmation and two-account isolation | D09–17 recording through fix verification |
-| D04–05 design and database | D08 review repository security checks | Interview findings and survey responses | D18–25 benchmark through submission |
-| D06–07 web shell and API | D08 prepare resettable checkout variants | Stale edits preserve both drafts | |
+| D01–03 research prep and PRD | D09 safe event capture | Real email and two-account tests | D10–17 replay through fix verification |
+| D04–07 design, database, web and API | D09 timeline editor | Interviews and survey responses | D18–25 benchmark through submission |
+| D08 dashboard and checkout variants | D09 persist reviewed events | GitHub security settings | |
 
 ## Roadmap
 
@@ -25,8 +25,8 @@ Days 1–7 reflect recorded work. Day 8 prioritizes integration and moves record
 | D05 | Build | Implement owner policies, private storage and revision tests | Done |
 | D06 | Build | Deploy Next.js demo and email sign-in screens | Done |
 | D07 | Build | Deploy case API and test unauthorized requests | Done |
-| D08 | Build | Connect dashboard, verify authentication, audit security and seed broken/fixed checkout | Next |
-| D09 | Build | Capture safe Chrome events, edit the timeline and persist a case | Planned |
+| D08 | Build | Connect dashboard, verify authentication, audit security and seed broken/fixed checkout | Live verification pending |
+| D09 | Build | Capture safe Chrome events, edit the timeline and persist a case | Next |
 | D10 | Build | Assertion picker and first executable test | Planned |
 | D11 | Build | Fresh-context runner and reset tests | Planned |
 | D12 | Build | Failure matching and negative controls | Planned |
@@ -65,3 +65,4 @@ Each record links to the commit that last updated it at the time of review. Reco
 | [Day 5](../evidence/day-05.md) | GPT-6 | Unknown | [cc3016f](https://github.com/shilpakha/reproproof/commit/cc3016fbf8eb0124dd7be9637a0e9be034885b38) |
 | [Day 6](../evidence/day-06.md) | GPT-6 | Unknown | [2e6ab47](https://github.com/shilpakha/reproproof/commit/2e6ab478ec4ed50bfa93fe39a907067c84e90a31) |
 | [Day 7](../evidence/day-07.md) | GPT-6 for backend | Unknown | [790faf8](https://github.com/shilpakha/reproproof/commit/790faf8c19079d3864510bc29eab65bd4873306f) |
+| [Day 8](../evidence/day-08.md) | GPT-6 | Unknown | [Implementation](https://github.com/shilpakha/reproproof/commit/0a30320) |
