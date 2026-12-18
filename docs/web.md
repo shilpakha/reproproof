@@ -24,4 +24,12 @@ The Vercel project uses apps/web as the root and main for production. Configure 
 
 Email registration requests https://reproproof.vercel.app/dashboard as the confirmation redirect in production. Verify the Supabase Auth site URL and redirect allowlist before inviting users. Check email delivery, confirmation, login, page reload and sign-out with a consenting tester. Supabase may fall back to its configured site URL.
 
-The dashboard checks auth.getUser in the browser before displaying an email. Its public static shell contains no private case data. The future FastAPI service must independently verify access tokens and enforce ownership on every request.
+The dashboard checks auth.getUser in the browser before displaying an email. Its public static shell contains no private case data. FastAPI verifies the caller on every request.
+
+## Checkout and case management
+
+Open /store and click Add headphones, Apply SAVE10 and Checkout. The seeded defect loses the discount at checkout. Select Use fixed checkout to reset and repeat for ₹900. Reset cart keeps the selected variant. This is a synthetic store with no payment or storage.
+
+The dashboard defaults to https://reproproof-api.onrender.com. For local development set NEXT_PUBLIC_API_URL to http://localhost:8000 before starting Next.js on port 3000. Use only a trusted API because the browser sends the signed-in user's bearer token. The first request can take a minute while Render wakes up.
+
+To verify with two approved test accounts, confirm the email link and sign in as A. Save a sample, refresh and open the same version in two tabs. Change the expected total in one and save. Save a different edit in the other and verify the draft survives. Save as a copy or discard it explicitly. Check both versions in history. In a separate browser profile sign in as B and confirm A's cases stay private. Delete the test cases as A and verify they disappear after refresh. Cleanup runs separately. Record only anonymized results. Never commit confirmation links or tokens.

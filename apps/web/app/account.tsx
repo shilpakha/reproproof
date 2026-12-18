@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect, type FormEvent } from "react";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { Button, buttonVariants } from "../components/ui/button";
+import { Button } from "../components/ui/button";
+import Cases from "./cases";
 import Link from "next/link";
 let instance: SupabaseClient | undefined;
 function client() {
@@ -97,7 +98,14 @@ export function Dashboard() {
     async function check() {
       try {
         const auth = client().auth;
-        const { data } = auth.onAuthStateChange((event) => {
+        let verified = "";
+        const { data } = auth.onAuthStateChange((event, session) => {
+          if (
+            event === "SIGNED_IN" &&
+            verified &&
+            session?.user.id !== verified
+          )
+            window.location.reload();
           if (event === "SIGNED_OUT") window.location.replace("/login");
         });
         unsubscribe = () => data.subscription.unsubscribe();
@@ -114,6 +122,7 @@ export function Dashboard() {
           window.location.replace("/login");
           return;
         }
+        verified = res.data.user.id;
         show(res.data.user.email || "Signed in");
       } catch {
         if (live) fail(true);
@@ -138,13 +147,7 @@ export function Dashboard() {
         <>
           <h1>My cases</h1>
           <p className="break-all">{email}</p>
-          <p className="my-6">
-            Case syncing is coming with the API. Explore the sample checkout
-            flow in the meantime.
-          </p>
-          <Link className={buttonVariants()} href="/demo">
-            Explore sample case
-          </Link>
+          <Cases key={email} auth={client().auth} owner={email} />
           <button
             className="under"
             onClick={async () => {
