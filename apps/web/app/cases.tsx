@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { Button } from "../components/ui/button";
+import { Timeline, clean, type Step } from "./timeline";
 import Link from "next/link";
 const api =
   process.env.NEXT_PUBLIC_API_URL || "https://reproproof-api.onrender.com";
@@ -21,7 +22,10 @@ const sample = {
     observed: "₹1,000",
   },
 };
-type Detail = typeof sample & { caseId?: string; version?: number };
+type Detail = Omit<typeof sample, "steps"> & { steps: Step[] } & {
+  caseId?: string;
+  version?: number;
+};
 type Row = { id: string; title: string; version: number };
 type Props = { auth: SupabaseClient["auth"]; owner: string };
 async function request<T>(
@@ -45,7 +49,7 @@ async function request<T>(
       title: title.trim(),
       seed,
       fixtureId,
-      steps,
+      steps: clean(steps),
       assertion,
     });
     headers.set("Content-Type", "application/json");
@@ -143,6 +147,10 @@ export default function Cases(props: Props) {
     notify("");
   }
   async function save(copy = false) {
+    if (!draft.steps.length) {
+      notify("Add a step before saving.");
+      return;
+    }
     const id = copy ? undefined : draft.caseId;
     let result;
     try {
@@ -213,11 +221,16 @@ export default function Cases(props: Props) {
             onChange={(e) => set({ ...draft, title: e.target.value })}
           />
         </label>
-        <ol className="list-decimal pl-5 text-sm">
-          {draft.steps.map((s, i) => (
-            <li key={i}>{s.locator?.name || s.action}</li>
-          ))}
-        </ol>
+        <Timeline
+          steps={draft.steps}
+          update={(steps) => set({ ...draft, steps })}
+          load={(steps) => {
+            edit({ ...sample, steps });
+            notify(
+              "Imported as a new case. Check the sample totals before saving.",
+            );
+          }}
+        />
         <Link className="underline" href="/store" target="_blank">
           Try checkout in a new tab
         </Link>
@@ -254,7 +267,9 @@ export default function Cases(props: Props) {
             </Button>
           </div>
         ) : (
-          <Button disabled={!draft.title.trim()}>Save case</Button>
+          <Button disabled={!draft.title.trim() || !draft.steps.length}>
+            Save case
+          </Button>
         )}
       </form>
       <p role="status">{message}</p>

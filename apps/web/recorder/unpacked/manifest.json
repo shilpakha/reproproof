@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "ReproProof · Local checkout recorder",
+  "version": "0.1.0",
+  "description": "Capture reviewed, synthetic checkout actions on the local ReproProof store.",
+  "content_scripts": [{
+    "matches": ["http://localhost/store*"],
+    "js": ["capture.js"],
+    "run_at": "document_idle"
+  }]
+}
