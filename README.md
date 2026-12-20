@@ -4,7 +4,7 @@
 
 [Live site](https://reproproof.vercel.app) · [Interactive demo](https://reproproof.vercel.app/demo) · [Run locally](docs/web.md)
 
-Day 9 • [Record the local checkout](docs/recorder.md), review the timeline and [save a case](https://reproproof.vercel.app/dashboard). Live email and two-account verification remain pending.
+Day 10 • [Build and download a Playwright test](https://reproproof.vercel.app/export) without signing in. [Run the same spec against both checkout variants](docs/export.md). Live email and two-account verification remain pending.
 
 ## Problem definition
 
@@ -17,6 +17,7 @@ For solo developers and small web teams, the question is whether a reporter can 
 In a seeded store, put a ₹1,000 item in the cart, browse reviews, apply a 10% coupon and open checkout. The reporter selects the total and enters ₹900. The app shows ₹1,000. ReproProof tries omitting the review visit, resets the store and reruns the shorter flow. Keep the change only if checkout still shows ₹1,000 at the same assertion. After the fix, run the unchanged test against the same seed and expect ₹900. A missing checkout button is an invalid run.
 
 ## Project guide
+- [Day 10 assertion picker and export evidence](evidence/day-10.md)
 - [Day 9 extension and timeline evidence](evidence/day-09.md)
 - [Challenge board, roadmap, bugs and Codex evidence](docs/tracker.md)
 - [Day 8 integration and verification](evidence/day-08.md)

@@ -8,9 +8,9 @@ This repository snapshot tracks deliverables by challenge day. It does not sync 
 
 | Done | Next | To verify | Backlog |
 |---|---|---|---|
-| D01–03 research prep and PRD | D10 assertion picker | Real email and two-account tests | D11–17 replay through fix verification |
-| D04–07 design, database, web and API | D10 executable test | Interviews and survey responses | D18–25 benchmark through submission |
-| D08–09 dashboard, checkout and recorder | D10 check generated locators | GitHub security settings | |
+| D01–03 research prep and PRD | D11 fresh browser contexts | Real email and two-account tests | D12–17 failure matching through fix verification |
+| D04–07 design, database, web and API | D11 reset tests | Interviews and survey responses | D18–25 benchmark through submission |
+| D08–10 dashboard, recorder and spec export | D11 verify clean carts | GitHub security settings | |
 
 ## Roadmap
 
@@ -27,8 +27,8 @@ Days 1–7 reflect recorded work. Day 8 prioritizes integration and moves record
 | D07 | Build | Deploy case API and test unauthorized requests | Done |
 | D08 | Build | Connect dashboard, verify authentication, audit security and seed broken/fixed checkout | Live verification pending |
 | D09 | Build | Capture safe Chrome events, edit the timeline and persist a case | Built · live save pending |
-| D10 | Build | Assertion picker and first executable test | Next |
-| D11 | Build | Fresh-context runner and reset tests | Planned |
+| D10 | Build | Assertion picker and first executable test | Done |
+| D11 | Build | Fresh-context runner and reset tests | Next |
 | D12 | Build | Failure matching and negative controls | Planned |
 | D13 | Build | Five-run reliability report | Planned |
 | D14 | Build | Step removal algorithm | Planned |
@@ -67,3 +67,4 @@ Each record links to the commit that last updated it at the time of review. Reco
 | [Day 7](../evidence/day-07.md) | GPT-6 for backend | Unknown | [790faf8](https://github.com/shilpakha/reproproof/commit/790faf8c19079d3864510bc29eab65bd4873306f) |
 | [Day 8](../evidence/day-08.md) | GPT-6 | Unknown | [Implementation](https://github.com/shilpakha/reproproof/commit/0a30320) |
 | [Day 9](../evidence/day-09.md) | GPT-6 | Unknown | [Implementation](https://github.com/shilpakha/reproproof/commit/a10d22a) |
+| [Day 10](../evidence/day-10.md) | GPT-6 | Unknown | [Implementation](https://github.com/shilpakha/reproproof/commit/224cf94) |
