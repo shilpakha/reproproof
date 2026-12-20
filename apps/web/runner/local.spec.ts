@@ -14,6 +14,10 @@ test("local checkout replay", async ({ browser }, info) => {
   }
   const { file, rows } = await replay(browser, raw);
   await info.attach("verification", { path: file, contentType: "application/json" });
+  // Save all ten outcomes before checking whether the reported bug was reproduced.
+  expect(rows).toHaveLength(10);
+  expect(rows.filter(r => r.variant === "broken").map(r => r.verdict)).toEqual(Array(5).fill("match"));
+  expect(rows.filter(r => r.variant === "fixed").map(r => r.verdict)).toEqual(Array(5).fill("pass"));
   expect(rows.every(r => r.reset && r.phase === "assertion" && r.actual !== null)).toBe(true);
   expect(rows.filter(r => r.variant === "fixed").every(r => r.outcome === "pass")).toBe(true);
 });

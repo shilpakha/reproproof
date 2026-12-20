@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { ReportCheck } from "./report-check";
 import { planFor } from "./replay-file";
 import { Button } from "../components/ui/button";
 import { generate, type Review } from "./generate";
@@ -63,6 +64,7 @@ export function SpecExport({ review, pick }: {
             <summary>Run five clean attempts per variant</summary>
             <p className="text-sm">Place checkout.replay.json in apps/web. After building, run <code>npm run replay:case</code> there. The runner writes results under artifacts/replay. The plan excludes your title and session.</p>
           </details>
+          <ReportCheck key={JSON.stringify(plan)} plan={plan} />
         </>}
         <small>Runs against localhost on port 3123. Downloading does not run or save the test.</small>
       </> : <p role="alert">{result.error}</p>}

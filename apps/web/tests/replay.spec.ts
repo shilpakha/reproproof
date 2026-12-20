@@ -34,19 +34,39 @@ test("downloaded plan runs five fresh contexts per variant", async ({ browser, p
   expect(rows).toHaveLength(10);
   for (const [i, row] of rows.entries()) {
     expect(row).toMatchObject({ attempt: i % 5 + 1, phase: "assertion", reset: true, step: 3,
+      verdict: i < 5 ? "match" : "pass", checkpoint: "checkout", target: "total",
       variant: i < 5 ? "broken" : "fixed", outcome: i < 5 ? "mismatch" : "pass",
       actual: i < 5 ? "₹1,000" : "₹900" });
   }
   const saved = JSON.parse(await readFile(file, "utf8"));
   expect(saved.rows).toEqual(rows);
   expect(JSON.stringify(saved)).not.toContain("private marker");
+  await page.goto("/export");
+  const upload = page.getByLabel("Check replay report");
+  await upload.setInputFiles(file);
+  await expect(page.getByText("match", {exact:true})).toHaveCount(5);
+  await expect(page.getByText("pass", {exact:true})).toHaveCount(5);
+  saved.rows[0].actual = "₹950";
+  saved.rows[1].checkpoint = "cart";
+  const uploadEdited = () => upload.setInputFiles({name:"verification.json",
+    mimeType:"application/json",buffer:Buffer.from(JSON.stringify(saved))});
+  await uploadEdited();
+  await expect(page.getByText("different", {exact:true})).toHaveCount(1);
+  await expect(page.getByText("invalid", {exact:true})).toHaveCount(1);
+  await expect(page.getByText("match", {exact:true})).toHaveCount(3);
+  saved.rows[1].attempt = 1;
+  await uploadEdited();
+  await expect(page.getByText(/Use a complete version 2 report/)).toBeVisible();
+  await expect(page.getByText("match", {exact:true})).toHaveCount(0);
 });
 
 test("a timeout is isolated and the next run supports optional actions", async ({ browser }) => {
   const plan = parsePlan(JSON.stringify({ ...planFor(sample),
     actions:["add","coupon","standard","express","gift","cart","checkout","apply","pay"] }));
   const count = browser.contexts().length;
-  expect((await attempt(browser, plan, "broken", 1, 1)).outcome).toBe("timeout");
+  const timed = await attempt(browser, plan, "broken", 1, 1);
+  expect(timed.outcome).toBe("timeout");
+  expect(timed.verdict).toBe("invalid");
   expect(browser.contexts()).toHaveLength(count);
   expect(await attempt(browser, plan, "fixed", 2)).toMatchObject({ reset:true, actual:"₹900", outcome:"pass" });
   expect(browser.contexts()).toHaveLength(count);
