@@ -29,10 +29,26 @@ Each run creates a new `apps/web/artifacts/replay/<run-id>/` folder. It contains
 | timeout | An operation or attempt exceeded its time limit. |
 | invalid | Setup, reset, action or checkpoint validation failed. |
 
-For the sample, expect five ₹1,000 mismatches followed by five ₹900 passes. The command checks for completed attempts and a passing fixed variant. A passing command alone does not prove the broken variant reproduced the bug. Inspect the results for both variants.
+## Check whether the same failure recurred
+
+The raw outcome describes execution. The separate verdict compares the evidence with the reviewed plan. For the sample, the expected amount is ₹900 and the reported amount is ₹1,000.
+
+| Verdict | Meaning | Example |
+|---|---|---|
+| match | The original failure recurred at the correct checkpoint and target. | Checkout total is ₹1,000. |
+| pass | The expected total appeared. | Checkout total is ₹900. |
+| different | The same assertion failed with a different amount. | A report describes ₹950 but checkout shows ₹1,000. |
+| invalid | The run did not establish a comparable assertion. | Timeout, wrong target, cart stage, incomplete actions or changed expectation. |
+
+The command saves all ten results before requiring five matches on the broken variant and five passes on the fixed variant. A nonzero exit can mean an unrelated failure or incomplete verification. Read each reason before drawing conclusions. These checks compare observed symptoms, not the underlying cause.
+
+1. Run the current runner. Day 11 files lack measured checkpoint fields and must be regenerated.
+2. Open the [test builder](https://reproproof.vercel.app/export) with the same actions and totals. The default sample works with `npm run replay`.
+3. Under **Check replay report**, choose the combined `verification.json` from the run directory. Use the version 2 file, up to 64 KiB. The viewer rejects incomplete sets, repeated attempt numbers and different plans. It recomputes verdicts locally without uploading the file or trusting saved verdict labels.
+4. Compare both variants. Changing a reviewed action or amount clears the previous results. The viewer checks consistency and cannot authenticate an edited file.
 
 ## Isolation and limits
 
 Each attempt gets a new nonpersistent Chromium context. The runner checks the fixture is interactive, resets the cart, verifies the empty total and button states, then replays the reviewed steps. It permits only the local store and its static assets, blocks service workers, and closes each context even on a failed action. Operations have a five-second limit and each context has a 15-second deadline. The overall Playwright test has a 210-second limit.
 
-This is a local runner for the approved demo store. It does not accept remote URLs or executable input. Evidence excludes case titles, sessions, screenshots, page text outside the allowed totals and raw errors. The two variants share one build. The runner does not yet compare separate commits or classify matching failures.
+This is a local runner for the approved demo store. It does not accept remote URLs or executable input. Evidence excludes case titles, sessions, screenshots, page text outside the allowed totals and raw errors. The two variants share one build. The runner does not yet compare separate commits.

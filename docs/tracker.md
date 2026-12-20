@@ -8,9 +8,9 @@ This repository snapshot tracks deliverables by challenge day. It does not sync 
 
 | Done | Next | To verify | Backlog |
 |---|---|---|---|
-| D01–03 research prep and PRD | D12 failure matching | Real email and two-account tests | D13–17 reliability reporting through fix verification |
-| D04–07 design, database, web and API | D12 negative controls | Interviews and survey responses | D18–25 benchmark through submission |
-| D08–11 dashboard, recorder, export and isolated replay | D12 check different failures | GitHub security settings | |
+| D01–03 research prep and PRD | D13 reliability dashboard | Real email and two-account tests | D14–17 minimization through fix verification |
+| D04–07 design, database, web and API | D13 show invalid attempts | Interviews and survey responses | D18–25 benchmark through submission |
+| D08–12 dashboard, capture, replay and failure matching | D13 summarize five attempts | GitHub security settings | |
 
 ## Roadmap
 
@@ -29,8 +29,8 @@ Days 1–7 reflect recorded work. Day 8 prioritizes integration and moves record
 | D09 | Build | Capture safe Chrome events, edit the timeline and persist a case | Built · live save pending |
 | D10 | Build | Assertion picker and first executable test | Done |
 | D11 | Build | Fresh-context runner and reset tests | Done |
-| D12 | Build | Failure matching and negative controls | Next |
-| D13 | Build | Five-run reliability report | Planned |
+| D12 | Build | Failure matching and negative controls | Done |
+| D13 | Build | Five-run reliability report | Next |
 | D14 | Build | Step removal algorithm | Planned |
 | D15 | Build | Minimization fallback and comparison | Planned |
 | D16 | Build | Codex package and screenshot review | Planned |
@@ -69,3 +69,4 @@ Each record links to the commit that last updated it at the time of review. Reco
 | [Day 9](../evidence/day-09.md) | GPT-6 | Unknown | [Implementation](https://github.com/shilpakha/reproproof/commit/a10d22a) |
 | [Day 10](../evidence/day-10.md) | GPT-6 | Unknown | [Implementation](https://github.com/shilpakha/reproproof/commit/224cf94) |
 | [Day 11](../evidence/day-11.md) | GPT-6 | Unknown | [Runner](https://github.com/shilpakha/reproproof/commit/2f58d82) · [Timeout fix](https://github.com/shilpakha/reproproof/commit/0ab5b40) |
+| [Day 12](../evidence/day-12.md) | GPT-6 | Unknown | [Implementation](https://github.com/shilpakha/reproproof/commit/4068b8f) |
