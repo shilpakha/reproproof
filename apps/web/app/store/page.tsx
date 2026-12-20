@@ -80,7 +80,7 @@ export default function Store() {
       >
         Checkout
       </Button>
-      <p id="checkout" aria-live="polite">
+      <p data-stage={paid ? "checkout" : "cart"} id="checkout" aria-live="polite">
         {paid ? "Checkout total" : "Cart total"}{" "}
         <strong data-testid="total">
           {!cart ? "₹0" : coupon && (!paid || fixed) ? "₹900" : "₹1,000"}

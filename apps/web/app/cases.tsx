@@ -6,22 +6,8 @@ import { Timeline, clean, type Step } from "./timeline";
 import Link from "next/link";
 const api =
   process.env.NEXT_PUBLIC_API_URL || "https://reproproof-api.onrender.com";
-const sample = {
-  title: "Coupon ignored at checkout",
-  fixtureId: "demo-store",
-  seed: "cart-01",
-  steps: [
-    { action: "click", locator: { role: "button", name: "Add headphones" } },
-    { action: "click", locator: { role: "button", name: "Apply SAVE10" } },
-    { action: "click", locator: { role: "button", name: "Checkout" } },
-  ],
-  assertion: {
-    checkpoint: "checkout",
-    target: { testId: "total" },
-    expected: "₹900",
-    observed: "₹1,000",
-  },
-};
+import { sample } from "./sample";
+import { SpecExport } from "./spec-export";
 type Detail = Omit<typeof sample, "steps"> & { steps: Step[] } & {
   caseId?: string;
   version?: number;
@@ -249,6 +235,7 @@ export default function Cases(props: Props) {
             />
           </label>
         ))}
+        <SpecExport review={draft} pick={observed => set({ ...draft, assertion: { ...draft.assertion, observed } })} />
         {conflict ? (
           <div className="grid gap-3">
             <p className="break-all">
