@@ -17,6 +17,10 @@ test("forgot password requests a Supabase recovery link without disclosing regis
   });
   await page.goto("/login");
   await page.getByRole("link", { name: "Forgot password?" }).click();
+  await expect(page).toHaveURL(/\/forgot-password$/);
+  await expect(
+    page.getByRole("heading", { name: "Forgot password?" }),
+  ).toBeVisible();
   await page.getByLabel("Email").fill("recover@example.invalid");
   const send = page.getByRole("button", { name: "Send reset link" });
   await send.click();

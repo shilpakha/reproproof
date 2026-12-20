@@ -22,3 +22,15 @@ The browser checks the current plan and the ten distinct attempt slots. It recal
 A separate real browser run changed the reported amount to ₹950. The checkout still produced ₹1,000. The matcher correctly returned **different**. Negative controls also covered a wrong checkpoint, wrong target, changed expectation, missing or malformed amount, failed reset, partial sequence, action failure, timeout and inconsistent status. The UI test modified two rows, verified the recomputed labels, then duplicated an attempt and verified rejection.
 
 These are two modes in one local fixture. They do not establish a fix across separate Git commits. Day 13 will summarize reliability while keeping invalid attempts visible.
+
+## Follow-up · Password recovery
+
+Build and test. The user asked to add forgot password. Codex (GPT-6, exact variant and effort unknown) reviewed the sign-in form and Supabase callback behavior. [Implementation 11ef85c](https://github.com/shilpakha/reproproof/commit/11ef85cae9a49200c11f97ff86e83509626ae8cf) keeps recovery credentials in a temporary client so the update uses the account verified by the email link. Both /login and the homepage handle the callback.
+
+The first completed local Chromium run passed three of four checks. The request test saw an empty status after submission. To address a possible early submission, the reset request now waits for hydration and the forms use POST as a fallback to keep input out of URLs. The original assertions remain unchanged.
+
+[Web CI](https://github.com/shilpakha/reproproof/actions/runs/50647060660) passed 29 checks in 19.9 seconds and CodeQL passed. Vercel returned HTTP 200 with the expected controls on /login and /forgot-password. The local request check still failed on a slower run. Both pages have an Email input, so the test could fill the login form during navigation. Added explicit URL and heading assertions before entering the address.
+
+The four recovery tests use synthetic Auth responses for throttling, requests, mismatched passwords, successful updates on both callback routes and unusable links. Next step is a consenting mailbox check of the deployed Supabase redirect, delivery and subsequent login. No real email was sent or password changed.
+
+After adding the navigation checks, all four recovery tests passed locally in Chromium (1.2 minutes).
