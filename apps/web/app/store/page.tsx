@@ -1,7 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "../../components/ui/button";
 export default function Store() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
   const [epoch, bump] = useState(0);
   const [fixed, setFixed] = useState(false),
     [cart, add] = useState(false),
@@ -14,7 +16,7 @@ export default function Store() {
     checkout(false);
   }
   return (
-    <section data-fixture="cart-01" className="box grid gap-4">
+    <section data-ready={ready} data-fixture="cart-01" className="box grid gap-4">
       <small id="cart" className="text-violet-700">
         DEMO STORE · CART-01
       </small>

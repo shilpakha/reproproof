@@ -1,33 +1,6 @@
 import { useState } from "react";
-export type Step = {
-  action: string;
-  locator: { role?: string; name?: string; testId?: string };
-  value?: string;
-  route?: string;
-};
-const click = (name: string) => ({
-  action: "click",
-  locator: { role: "button", name },
-});
-const catalog: Record<string, Step> = {
-  add: click("Add headphones"),
-  apply: click("Apply SAVE10"),
-  pay: click("Checkout"),
-  coupon: { action: "fill", locator: { testId: "coupon" }, value: "SAVE10" },
-  gift: { action: "check", locator: { testId: "gift" } },
-  ...Object.fromEntries(
-    ["standard", "express"].map((value) => [
-      value,
-      { action: "select", locator: { testId: "delivery" }, value },
-    ]),
-  ),
-  ...Object.fromEntries(
-    ["cart", "checkout"].map((route) => [
-      route,
-      { action: "navigate", locator: { testId: "page" }, route },
-    ]),
-  ),
-};
+import { catalog, type Step } from "./catalog";
+export type { Step } from "./catalog";
 function describe(s: Step) {
   return [s.action, s.locator.name || s.locator.testId, s.value || s.route]
     .filter(Boolean)

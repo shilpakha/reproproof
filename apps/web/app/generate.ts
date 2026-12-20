@@ -1,4 +1,4 @@
-import type { Step } from "./timeline";
+import type { Step } from "./catalog";
 
 export type Review = {
   title: string;
@@ -6,7 +6,7 @@ export type Review = {
   assertion: { expected: string; observed: string };
 };
 
-function money(raw: string) {
+export function money(raw: string) {
   if (!/^₹?(?:[0-9]{1,8}|[0-9]{1,3}(?:,[0-9]{3}){1,2})$/.test(raw)) return;
   return "₹" + Number(raw.replace(/[₹,]/g, "")).toLocaleString("en-US");
 }
