@@ -61,11 +61,6 @@ export async function attempt(browser: Browser, plan: Plan, variant: Attempt["va
   try {
     context = await browser.newContext({ serviceWorkers: "block" });
     const active = context;
-    // Closing the isolated context cancels any pending Playwright action.
-    timer = setTimeout(() => {
-      expired = true;
-      void active.close().catch(() => {});
-    }, timeoutMs);
     active.setDefaultTimeout(Math.min(5000, timeoutMs));
     await active.route("**/*", route => {
       const url = new URL(route.request().url());
@@ -73,6 +68,17 @@ export async function attempt(browser: Browser, plan: Plan, variant: Attempt["va
         ? route.continue() : route.abort();
     });
     const page = await active.newPage();
+    // A context must not be closed concurrently with its own newPage call.
+    // Charge setup time to the budget and cancel only a fully created page.
+    const remaining = timeoutMs - (Date.now() - start);
+    if (remaining <= 0) {
+      expired = true;
+      throw Error("Setup exceeded deadline");
+    }
+    timer = setTimeout(() => {
+      expired = true;
+      void page.close().catch(() => {});
+    }, remaining);
     row.phase = "reset";
     await resetCart(page, variant === "fixed");
     row.reset = true;
@@ -92,7 +98,10 @@ export async function attempt(browser: Browser, plan: Plan, variant: Attempt["va
     row.outcome = expired || (error instanceof Error && error.name === "TimeoutError") ? "timeout" : "invalid";
   } finally {
     clearTimeout(timer);
-    if (expired) row.outcome = "timeout";
+    if (expired || Date.now() - start >= timeoutMs) {
+      row.outcome = "timeout";
+      row.actual = null;
+    }
     await context?.close();
     row.durationMs = Date.now() - start;
   }
