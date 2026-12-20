@@ -1,4 +1,9 @@
+import { Recovery } from "../recovery";
 import { Account } from "../account";
 export default function Login() {
-  return <Account />;
+  return (
+    <Recovery>
+      <Account />
+    </Recovery>
+  );
 }

@@ -60,7 +60,7 @@ export function Account({ signup = false }: { signup?: boolean }) {
           ? "Set up your ReproProof workspace."
           : "Access your ReproProof workspace."}
       </p>
-      <form onSubmit={submit}>
+      <form method="post" onSubmit={submit}>
         <label>
           Email
           <input name="email" type="email" autoComplete="email" required />
@@ -75,6 +75,7 @@ export function Account({ signup = false }: { signup?: boolean }) {
             required
           />
         </label>
+        {!signup && <Link className="under" href="/forgot-password">Forgot password?</Link>}
         {signup && <p className="text-sm">Use at least 8 characters.</p>}
         <p role="status" className="my-4 text-sm">
           {message}

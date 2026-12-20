@@ -1,3 +1,4 @@
+import { Recovery } from "./recovery";
 import {
   ArrowRight,
   Play,
@@ -11,7 +12,7 @@ import { buttonVariants } from "../components/ui/button";
 import Replay from "./replay";
 export default function Home() {
   return (
-    <>
+    <Recovery>
       <div className="field">
         <div className="wrap hero">
           <div>
@@ -70,6 +71,6 @@ export default function Home() {
           </div>
         ))}
       </div>
-    </>
+    </Recovery>
   );
 }

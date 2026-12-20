@@ -33,3 +33,11 @@ Open /store and click Add headphones, Apply SAVE10 and Checkout. The seeded defe
 The dashboard defaults to https://reproproof-api.onrender.com. For local development set NEXT_PUBLIC_API_URL to http://localhost:8000 before starting Next.js on port 3000. Use only a trusted API because the browser sends the signed-in user's bearer token. The first request can take a minute while Render wakes up.
 
 To verify with two approved test accounts, confirm the email link and sign in as A. Save a sample, refresh and open the same version in two tabs. Change the expected total in one and save. Save a different edit in the other and verify the draft survives. Save as a copy or discard it explicitly. Check both versions in history. In a separate browser profile sign in as B and confirm A's cases stay private. Delete the test cases as A and verify they disappear after refresh. Cleanup runs separately. Record only anonymized results. Never commit confirmation links or tokens.
+
+### Password recovery
+
+From /login, select **Forgot password?** and enter the account email. The link opens a temporary Supabase session in that tab. Choose a new password, confirm it and sign in again. Request a fresh link if it expires or the tab is closed.
+
+In Supabase Authentication → URL Configuration, set the Site URL to https://reproproof.vercel.app and allow https://reproproof.vercel.app/login and http://localhost:3000/login alongside the existing signup redirects. Keep the Reset Password template linked to `{{ .ConfirmationURL }}`. The homepage also accepts recovery links if Supabase falls back to the Site URL. Configure custom SMTP for public use because the built-in mail service restricts recipients and request rates.
+
+For a live check, use a consenting test account, follow the newest email link and confirm sign-in with the new password. Never record the link, password or tokens in evidence.
