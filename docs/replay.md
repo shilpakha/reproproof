@@ -52,3 +52,11 @@ The command saves all ten results before requiring five matches on the broken va
 Each attempt gets a new nonpersistent Chromium context. The runner checks the fixture is interactive, resets the cart, verifies the empty total and button states, then replays the reviewed steps. It permits only the local store and its static assets, blocks service workers, and closes each context even on a failed action. Operations have a five-second limit and each context has a 15-second deadline. The overall Playwright test has a 210-second limit.
 
 This is a local runner for the approved demo store. It does not accept remote URLs or executable input. Evidence excludes case titles, sessions, screenshots, page text outside the allowed totals and raw errors. The two variants share one build. The runner does not yet compare separate commits.
+
+## Read the five-run reliability report
+
+Each checkout has its own score. A match means the original failure recurred. Four matches and a reset error give 4/5 (80%). The reset error counts once as invalid. The setup and reset count is a subset of invalid attempts.
+
+Five matches mean consistent reproduction in this sample. A mix of matches and passes means intermittent reproduction. Other samples with invalid attempts are inconclusive. When all attempts are valid, a different failure deserves investigation even if the original bug never recurs. Only five passes earn **All checks passed**.
+
+For the sample, look for 5/5 matches on broken and 0/5 matches with five passes on fixed. These small samples describe the two local checkout modes. They cannot predict the probability of failure in production.

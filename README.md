@@ -4,7 +4,7 @@
 
 [Live site](https://reproproof.vercel.app) · [Interactive demo](https://reproproof.vercel.app/demo) · [Run locally](docs/web.md)
 
-Day 12 • [Run the sample](docs/replay.md) and [check its report](https://reproproof.vercel.app/export) to distinguish the original checkout failure from an unrelated mismatch. Live email and two-account verification remain pending.
+Day 13 • [Run the sample](docs/replay.md) and [check its report](https://reproproof.vercel.app/export) to see how often the same bug recurs across five attempts per checkout. Production password recovery and two-account verification remain pending.
 
 ## Problem definition
 

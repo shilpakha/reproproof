@@ -1,4 +1,5 @@
 "use client";
+import { summarize } from "./reliability";
 import { useRef, useState } from "react";
 import { checkReport, type Attempt } from "./matching";
 import type { Plan } from "./replay-file";
@@ -39,9 +40,11 @@ export function ReportCheck({ plan }: { plan: Plan }) {
       {error && <p role="alert">Use a complete version 2 report for this plan, up to 64 KB. Check the actions and both totals.</p>}
       {rows.length > 0 && <>
         <p>Expected {plan.expected} · Reported {plan.observed}</p>
+        <p>Replay reliability counts all five attempts per checkout, including invalid runs. The percentage describes this sample only.</p>
         {(["broken", "fixed"] as const).map(variant =>
           <div key={variant}>
             <h3 className="font-semibold capitalize">{variant} checkout</h3>
+            <Reliability rows={rows.filter(row => row.variant === variant)} />
             <ol>{rows.filter(row => row.variant === variant)
               .sort((a,b) => a.attempt - b.attempt)
               .map(row => <li key={row.attempt} className="border-b border-slate-100 py-2">
@@ -55,5 +58,20 @@ export function ReportCheck({ plan }: { plan: Plan }) {
         <button type="button" className="underline" onClick={() => show([])}>Clear report</button>
       </>}
     </section>
+  );
+}
+
+function Reliability({ rows }: { rows: Attempt[] }) {
+  const result = summarize(rows);
+  return (
+    <div className="my-2 grid gap-2 rounded-xl bg-slate-50 p-4">
+      <strong>{result.label}</strong>
+      <p>{result.match}/5 matched the reported bug ({result.percent}%)</p>
+      <div aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-slate-200">
+        <div className="h-full bg-violet-600" style={{width: result.percent + "%"}} />
+      </div>
+      <p>{result.pass} passed · {result.different} different · {result.invalid} invalid</p>
+      {result.invalid > 0 && <p>Setup or reset errors among invalid runs: {result.setupErrors}. Review invalid runs before drawing conclusions.</p>}
+    </div>
   );
 }

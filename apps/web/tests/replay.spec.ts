@@ -46,6 +46,8 @@ test("downloaded plan runs five fresh contexts per variant", async ({ browser, p
   await upload.setInputFiles(file);
   await expect(page.getByText("match", {exact:true})).toHaveCount(5);
   await expect(page.getByText("pass", {exact:true})).toHaveCount(5);
+  await expect(page.getByText("5/5 matched the reported bug (100%)")).toBeVisible();
+  await expect(page.getByText("0/5 matched the reported bug (0%)")).toBeVisible();
   saved.rows[0].actual = "₹950";
   saved.rows[1].checkpoint = "cart";
   const uploadEdited = () => upload.setInputFiles({name:"verification.json",
@@ -54,9 +56,12 @@ test("downloaded plan runs five fresh contexts per variant", async ({ browser, p
   await expect(page.getByText("different", {exact:true})).toHaveCount(1);
   await expect(page.getByText("invalid", {exact:true})).toHaveCount(1);
   await expect(page.getByText("match", {exact:true})).toHaveCount(3);
+  await expect(page.getByText("3/5 matched the reported bug (60%)")).toBeVisible();
+  await expect(page.getByText("0 passed · 1 different · 1 invalid")).toBeVisible();
   saved.rows[1].attempt = 1;
   await uploadEdited();
   await expect(page.getByText(/Use a complete version 2 report/)).toBeVisible();
+  await expect(page.getByText(/matched the reported bug/)).toHaveCount(0);
   await expect(page.getByText("match", {exact:true})).toHaveCount(0);
 });
 
