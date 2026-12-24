@@ -4,7 +4,7 @@
 
 [Live site](https://reproproof.vercel.app) · [Interactive demo](https://reproproof.vercel.app/demo) · [Run locally](docs/web.md)
 
-Day 13 • [Run the sample](docs/replay.md) and [check its report](https://reproproof.vercel.app/export) to see how often the same bug recurs across five attempts per checkout. Production password recovery and two-account verification remain pending.
+Day 14 • [Minimize a checkout recording](docs/replay.md#minimize-a-checkout-recording) with the local Chromium runner. [Check replay reports](https://reproproof.vercel.app/export) in the browser.
 
 ## Problem definition
 

@@ -6,6 +6,8 @@
     "start": "next start",
     "dev": "next dev",
     "recorder": "tsc recorder/capture.ts --target es2022 --skipLibCheck --outDir recorder/unpacked --module none --types node --moduleResolution node",
+    "minimize": "playwright test --config runner/playwright.config.ts",
+    "minimize:case": "playwright test --config runner/playwright.config.ts",
     "replay:case": "playwright test --config runner/playwright.config.ts",
     "replay": "playwright test --config runner/playwright.config.ts"
   },

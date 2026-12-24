@@ -60,3 +60,13 @@ Each checkout has its own score. A match means the original failure recurred. Fo
 Five matches mean consistent reproduction in this sample. A mix of matches and passes means intermittent reproduction. Other samples with invalid attempts are inconclusive. When all attempts are valid, a different failure deserves investigation even if the original bug never recurs. Only five passes earn **All checks passed**.
 
 For the sample, look for 5/5 matches on broken and 0/5 matches with five passes on fixed. These small samples describe the two local checkout modes. They cannot predict the probability of failure in production.
+
+## Minimize a checkout recording
+
+After the build and Chromium installation above, run `npm run minimize` from `apps/web` for a seven-action sample. For your own exported plan, put `checkout.replay.json` there and run `npm run minimize:case`. Run one local runner at a time on port 3123.
+
+The runner requires five matching failures and five passes on the fixed fixture before searching. It removes contiguous groups of actions, subdividing when no group works. It keeps order, cart reset, checkpoint, target and both amounts unchanged. Only valid plans reach Chromium. The search tries at most 30 distinct candidate plans, each on broken and, if it matches, fixed. Baseline and final checks are separate. This search cannot guarantee a global minimum.
+
+In the sample, skipping Apply SAVE10 produces ₹1,000 even on fixed. The fixed check rejects that misleading reduction. Removing the optional coupon text field is safe here because the demo has a dedicated Apply SAVE10 button.
+
+The runner rechecks a shorter plan five times per variant and restores the original if any recheck fails. Each run writes a new directory under `artifacts/minimize/`. Read `summary.json` for the original, result, removed one-based positions, candidate trace, fallback flag and elapsed milliseconds. The adjacent `checkout.replay.json` is reusable. To generate a separate verification report, back up any existing input, place that plan in `apps/web` and run `npm run replay:case`.

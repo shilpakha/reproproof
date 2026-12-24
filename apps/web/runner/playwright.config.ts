@@ -4,7 +4,7 @@ import base from "../playwright.config";
 export default defineConfig({
   ...base,
   testDir: ".",
-  testMatch: "local.spec.ts",
+  testMatch: process.env.npm_lifecycle_event?.startsWith("minimize") ? "reduce.spec.ts" : "local.spec.ts",
   timeout: 210000,
   webServer: {
     command: "npm start -- -p 3123",
