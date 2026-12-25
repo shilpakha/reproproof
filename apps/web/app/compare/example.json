@@ -1,0 +1,71 @@
+{
+  "original": {
+    "format": "rp-replay-1",
+    "expected": "₹900",
+    "observed": "₹1,000",
+    "actions": [
+      "add",
+      "gift",
+      "express",
+      "standard",
+      "coupon",
+      "apply",
+      "pay"
+    ]
+  },
+  "plan": {
+    "format": "rp-replay-1",
+    "expected": "₹900",
+    "observed": "₹1,000",
+    "actions": [
+      "add",
+      "apply",
+      "pay"
+    ]
+  },
+  "removed": [
+    {
+      "step": 2,
+      "action": "gift"
+    },
+    {
+      "step": 3,
+      "action": "express"
+    },
+    {
+      "step": 4,
+      "action": "standard"
+    },
+    {
+      "step": 5,
+      "action": "coupon"
+    }
+  ],
+  "trace": [
+    {
+      "removed": [
+        2,
+        3
+      ],
+      "broken": "match",
+      "fixed": "pass"
+    },
+    {
+      "removed": [
+        4,
+        5
+      ],
+      "broken": "match",
+      "fixed": "pass"
+    },
+    {
+      "removed": [
+        6
+      ],
+      "broken": "match",
+      "fixed": "match"
+    }
+  ],
+  "fallback": false,
+  "durationMs": 29730
+}

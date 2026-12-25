@@ -4,7 +4,7 @@
 
 [Live site](https://reproproof.vercel.app) · [Interactive demo](https://reproproof.vercel.app/demo) · [Run locally](docs/web.md)
 
-Day 14 • [Minimize a checkout recording](docs/replay.md#minimize-a-checkout-recording) with the local Chromium runner. [Check replay reports](https://reproproof.vercel.app/export) in the browser.
+Day 15 • [Compare replay steps](https://reproproof.vercel.app/compare) and download the resulting Playwright test. [Run the local minimizer](docs/replay.md#minimize-a-checkout-recording) to compare your own checkout.
 
 ## Problem definition
 

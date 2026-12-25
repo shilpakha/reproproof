@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { sample } from "../sample";
 import { SpecExport } from "../spec-export";
 import { Timeline } from "../timeline";
@@ -14,6 +15,7 @@ export default function ExportPage() {
     <section className="box grid gap-4" style={{width:"min(660px, 94%)"}}>
       <small className="text-violet-700">DEMO STORE · CART-01</small>
       <h1>Build a regression test</h1>
+      <Link className="text-violet-700 underline" href="/compare" target="_blank" rel="noopener">Compare original and minimized steps (new tab) ↗</Link>
       <p>Try the sample or import a local recording. Edits stay in this tab. Imported cases start with blank totals.</p>
       <label>Case title<input maxLength={200} value={draft.title} onChange={e => set({...draft,title:e.target.value})}/></label>
       <Timeline steps={draft.steps} update={steps => set({...draft,steps})}

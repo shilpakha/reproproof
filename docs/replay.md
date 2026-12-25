@@ -70,3 +70,11 @@ The runner requires five matching failures and five passes on the fixed fixture 
 In the sample, skipping Apply SAVE10 produces ₹1,000 even on fixed. The fixed check rejects that misleading reduction. Removing the optional coupon text field is safe here because the demo has a dedicated Apply SAVE10 button.
 
 The runner rechecks a shorter plan five times per variant and restores the original if any recheck fails. Each run writes a new directory under `artifacts/minimize/`. Read `summary.json` for the original, result, removed one-based positions, candidate trace, fallback flag and elapsed milliseconds. The adjacent `checkout.replay.json` is reusable. To generate a separate verification report, back up any existing input, place that plan in `apps/web` and run `npm run replay:case`.
+
+## Compare steps and export the result
+
+Open [Compare replay steps](https://reproproof.vercel.app/compare) or follow the link in the test builder. It opens separately to preserve unsaved edits. The built-in example uses the Day 14 synthetic report. Choose **Open summary** to replace it with a local minimizer summary.json up to 64 KB. Use **Load example** to clear your local result.
+
+Removed steps are crossed out and labelled. The percentage counts actions removed from the original. The timer covers the minimizer run. **Original restored** means a shorter sequence failed a final recheck. **Original retained** means the search found no acceptable reduction. Both export the original sequence.
+
+Review the generated TypeScript before downloading reproduction.spec.ts. The viewer reconstructs accepted removals from the trace and checks the action order and totals. It cannot authenticate the file or repeat the browser run. Only the approved store action templates are used for export. Follow the test builder instructions to run the download against the local store.
