@@ -49,7 +49,11 @@ test("fallback exports original and invalid uploads clear results", async ({
     decodeURIComponent((await original.getAttribute("href")) || ""),
   ).toContain("gift");
   await open.setInputFiles(file({ ...example, removed: [] }));
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(
+    page
+      .getByRole("alert")
+      .filter({ hasText: "Use a consistent minimizer summary.json" }),
+  ).toBeVisible();
   await expect(page.locator("[download]")).toHaveCount(0);
   await open.setInputFiles(
     file({ ...example, original: example.plan, trace: [], removed: [] }),
