@@ -78,3 +78,13 @@ Open [Compare replay steps](https://reproproof.vercel.app/compare) or follow the
 Removed steps are crossed out and labelled. The percentage counts actions removed from the original. The timer covers the minimizer run. **Original restored** means a shorter sequence failed a final recheck. **Original retained** means the search found no acceptable reduction. Both export the original sequence.
 
 Review the generated TypeScript before downloading reproduction.spec.ts. The viewer reconstructs accepted removals from the trace and checks the action order and totals. It cannot authenticate the file or repeat the browser run. Only the approved store action templates are used for export. Follow the test builder instructions to run the download against the local store.
+
+## Prepare a Codex package
+
+On [Compare](https://reproproof.vercel.app/compare), open **Prepare Codex package** under the generated test. The selected plan is used, including the original if minimization fell back. To attach run results, use [the test builder](https://reproproof.vercel.app/export) with matching steps and amounts and load the runner’s verification.json first. A minimizer summary alone provides no per-run evidence.
+
+Expand each filename to review its contents. The ZIP uses a generic title and the approved checkout actions. Its verification.json contains a sanitized summary of locally reclassified attempts, or an explicit unverified status. It cannot be reimported as raw runner evidence. CODEX_TASK.md and BUG_REPORT.md include the local reset and run commands. The test requires a ReproProof checkout with the locked dependencies.
+
+Optionally select one PNG (up to 4 MiB, 6 million pixels and 4096 pixels per side). Click opposite corners of every sensitive area. The black masks permanently cover those pixels in the exported copy. Inspect the whole image and approve it separately. You are responsible for finding private details. Remove the screenshot or reload it to start over. The original file remains on your device. Only the masked canvas is encoded for export.
+
+Confirm the package review and download reproproof.zip. Sharing is manual. Removing an image from the page cannot remove copies already downloaded.

@@ -1,4 +1,5 @@
 "use client";
+import { PackagePanel } from "../package-panel";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import example from "./example.json";
@@ -155,6 +156,7 @@ function Comparison({ data }: { data: typeof demo }) {
         </summary>
         <pre className="mt-3 overflow-auto text-xs">{code}</pre>
       </details>
+      <PackagePanel key={JSON.stringify(plan)} plan={plan}/>
     </>
   );
 }

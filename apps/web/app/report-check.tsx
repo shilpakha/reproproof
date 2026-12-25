@@ -1,4 +1,5 @@
 "use client";
+import { PackagePanel } from "./package-panel";
 import { summarize } from "./reliability";
 import { useRef, useState } from "react";
 import { checkReport, type Attempt } from "./matching";
@@ -57,6 +58,7 @@ export function ReportCheck({ plan }: { plan: Plan }) {
           </div>)}
         <button type="button" className="underline" onClick={() => show([])}>Clear report</button>
       </>}
+      <PackagePanel key={JSON.stringify(rows.map(r=>[r.variant,r.attempt,r.verdict,typeof r.actual==="string"?money(r.actual):null,r.durationMs,r.reason]))} plan={plan} rows={rows}/>
     </section>
   );
 }

@@ -4,7 +4,7 @@
 
 [Live site](https://reproproof.vercel.app) · [Interactive demo](https://reproproof.vercel.app/demo) · [Run locally](docs/web.md)
 
-Day 15 • [Compare replay steps](https://reproproof.vercel.app/compare) and download the resulting Playwright test. [Run the local minimizer](docs/replay.md#minimize-a-checkout-recording) to compare your own checkout.
+Day 16 • [Prepare a Codex ZIP](https://reproproof.vercel.app/compare) from the sample or [build a checkout test](https://reproproof.vercel.app/export). [Review and mask screenshots](docs/replay.md#prepare-a-codex-package) before sharing.
 
 ## Problem definition
 
